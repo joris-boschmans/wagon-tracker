@@ -3,6 +3,8 @@ package dev.joris;
 import static jakarta.ws.rs.core.Response.Status.CREATED;
 
 import io.quarkus.logging.Log;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.POST;
@@ -20,7 +22,7 @@ public class WagonPositionResource {
     }
 
     @POST
-    public Response report(WagonPosition position) {
+    public Response report(@NotNull @Valid WagonPosition position) {
         Log.infof("Received position report for wagon [%s]", position.wagonId());
         store.save(position);
         return Response.status(CREATED).build();

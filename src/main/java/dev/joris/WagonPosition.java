@@ -2,10 +2,13 @@ package dev.joris;
 
 import java.time.Instant;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public record WagonPosition(
-        String wagonId,
+        @NotBlank String wagonId,
         double latitude,
         double longitude,
-        Instant recordedAt
+        @NotNull Instant recordedAt
 ) {
 }
