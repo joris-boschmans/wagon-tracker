@@ -12,6 +12,7 @@ Java 21, Quarkus, Maven. Learning project of one developer.
 - Run `./mvnw verify` before saying a change is done. If it fails, say so.
 - Keep changes small: one purpose per change.
 - Do not add a dependency without asking first.
+- Every endpoint logs one INFO line saying what it handled, with the id. Do not log full request bodies.
 
 ## What you may not do
 - Do not commit, push or merge. The developer does that.
