@@ -12,10 +12,10 @@ public class PositionStore {
     private final ConcurrentMap<String, WagonPosition> latestByWagon = new ConcurrentHashMap<>();
 
     public void save(WagonPosition position) {
-        WagonPosition known = latestByWagon.get(position.wagonId());
-        if (known == null || position.recordedAt().isBefore(known.recordedAt())) {
-            latestByWagon.put(position.wagonId(), position);
-        }
+        latestByWagon.merge(
+                position.wagonId(),
+                position,
+                (known, reported) -> reported.recordedAt().isAfter(known.recordedAt()) ? reported : known);
     }
 
     public Optional<WagonPosition> findLatest(String wagonId) {
