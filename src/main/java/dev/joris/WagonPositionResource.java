@@ -24,7 +24,8 @@ public class WagonPositionResource {
     @POST
     public Response report(@NotNull @Valid WagonPosition position) {
         Log.infof("Received position report for wagon [%s]", position.wagonId());
-        store.save(position);
+        boolean isSaved = store.save(position);
+        Log.infof("%s position report for wagon [%s]", isSaved ? "Stored" : "Ignored late", position.wagonId());
         return Response.status(CREATED).build();
     }
 
