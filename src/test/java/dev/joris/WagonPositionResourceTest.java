@@ -93,7 +93,7 @@ class WagonPositionResourceTest {
                           "recordedAt": "2026-12-22T08:00:00Z"
                         }""")
                 .when().post("/positions")
-                .then().statusCode(CREATED);
+                .then().statusCode(OK);
 
         given()
                 .when().get("/positions/W-3")

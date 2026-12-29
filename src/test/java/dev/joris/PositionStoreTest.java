@@ -16,6 +16,12 @@ class PositionStoreTest {
         assertFalse(positionStore.save(reportedAt("2026-12-22T08:00:00Z")));
     }
 
+    @Test
+    void ignoresASecondReportWithTheSameTime() {
+        assertTrue(positionStore.save(reportedAt("2026-12-22T09:00:00Z")));
+        assertFalse(positionStore.save(reportedAt("2026-12-22T09:00:00Z")));
+    }
+
     private static WagonPosition reportedAt(String timestamp) {
         return new WagonPosition("W-1", 61.78, 3.62, Instant.parse(timestamp));
     }
