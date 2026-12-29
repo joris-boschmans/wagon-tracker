@@ -1,6 +1,7 @@
 package dev.joris;
 
 import static jakarta.ws.rs.core.Response.Status.CREATED;
+import static jakarta.ws.rs.core.Response.Status.OK;
 
 import io.quarkus.logging.Log;
 import jakarta.validation.Valid;
@@ -24,8 +25,9 @@ public class WagonPositionResource {
     @POST
     public Response report(@NotNull @Valid WagonPosition position) {
         Log.infof("Received position report for wagon [%s]", position.wagonId());
-        store.save(position);
-        return Response.status(CREATED).build();
+        boolean isSaved = store.save(position);
+        Log.infof("%s position report for wagon [%s]", isSaved ? "Stored" : "Ignored", position.wagonId());
+        return Response.status(isSaved ? CREATED : OK).build();
     }
 
     @GET
